@@ -1,5 +1,21 @@
 # 🛡️ LedgerGuard
 
+<div align="center">
+  <img src="static/banner.png" alt="LedgerGuard Security Banner" width="100%" />
+
+  # 🛡️ LedgerGuard
+
+  **Security-First Vendor Management & Bank Account Protection System**
+
+  [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+  [![Flask](https://img.shields.io/badge/Flask-Web%20Framework-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+  [![Encryption](https://img.shields.io/badge/Encryption-AES--256--GCM-2EA44F?style=for-the-badge&logo=letsencrypt&logoColor=white)](#)
+  [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+  [![Crimeathon](https://img.shields.io/badge/Crimeathon-Defense%20Track-D93025?style=for-the-badge)](#)
+</div>
+
+---
+
 **LedgerGuard** is a security-first vendor management system engineered to protect vendor bank account changes from unauthorized access, credential stuffing, and fraudulent transactions. Built during the **Crimeathon** defense track, it combines **AES-256-GCM encryption**, **manager approval workflows**, **suspicious login detection**, **automated IP blocking**, and **immutable audit logs** to secure sensitive banking operations.
 
 ---
@@ -16,18 +32,15 @@
 
 ## 🏗️ Security Architecture
 
-LedgerGuard implements a defense-in-depth architecture across the application, database, and network access layers:
-
-1. **Data Protection Layer:**
-   * Vendor bank account payloads are encrypted prior to database insertion using **AES-256-GCM**.
-   * Unique nonces/IVs and authentication tags ensure that any unauthorized modification to `ledgerguard.db` is immediately detected upon decryption.
-2. **Access Control & Policy Enforcement:**
-   * **Role Separation:** Standard operators can submit vendor updates, while only privileged manager roles can approve state transitions.
-   * **Network Perimeter:** Requests from blocked IPs or outside approved CIDR ranges are rejected at the middleware layer before reaching business logic.
-3. **Monitoring & Incident Response:**
-   * Failed authentication thresholds trigger automated IP locks.
-   * All state-mutating endpoints write structured entries to the audit log table, enabling rapid root-cause analysis during security audits.
-
+```mermaid
+flowchart LR
+    A[Client / Vendor Portal] -->|IP & Rate Check| B[Security Middleware]
+    B -->|Blocked IP| X[403 Forbidden + Audit Log]
+    B -->|Allowed| C{Role & Action Check}
+    C -->|Operator Submit| D[Pending Approval Queue]
+    D -->|Manager Review| E[Approved State Change]
+    E -->|AES-256-GCM Encrypt| F[(ledgerguard.db)]
+    B & C & E -->|Write Event| G[Immutable Audit Log]
 ---
 
 ## 🛠️ Tech Stack
