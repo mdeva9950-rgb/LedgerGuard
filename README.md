@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="static/logo.jpeg" alt="LedgerGuard Logo" width="140" />
+  <img src="static/logo.png" alt="LedgerGuard Logo" width="140" />
 
   # 🛡️ LedgerGuard
 
