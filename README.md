@@ -41,7 +41,7 @@ flowchart LR
     D -->|Manager Review| E[Approved State Change]
     E -->|AES-256-GCM Encrypt| F[(ledgerguard.db)]
     B & C & E -->|Write Event| G[Immutable Audit Log]
----
+```
 
 ## 🛠️ Tech Stack
 
