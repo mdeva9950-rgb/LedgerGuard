@@ -1,11 +1,10 @@
-# 🛡️ LedgerGuard
-
 <div align="center">
-  <img src="static/banner.png" alt="LedgerGuard Security Banner" width="100%" />
+  <img src="static/logo.jpeg" alt="LedgerGuard Logo" width="140" />
 
   # 🛡️ LedgerGuard
 
   **Security-First Vendor Management & Bank Account Protection System**
+</div>
 
   [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
   [![Flask](https://img.shields.io/badge/Flask-Web%20Framework-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
